@@ -1,0 +1,22 @@
+name: AI Code Guard
+
+on: [push, pull_request]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: سحب الكود
+        uses: actions/checkout@v4
+
+      - name: تجهيز Dart
+        uses: dart-lang/setup-dart@v1
+
+      - name: تثبيت الحزم
+        run: dart pub get
+
+      - name: فحص الأخطاء الكتابية
+        run: dart analyze
+
+      - name: تشغيل الاختبارات
+        run: dart test
